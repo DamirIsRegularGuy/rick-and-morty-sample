@@ -7,7 +7,8 @@ import retrofit2.converter.gson.GsonConverterFactory
 
 object RetrofitApi {
 
-    private const val BASE_URL = "https://rickandmortyapi.com/api/"
+    private const val BASE_URL =
+        "https://raw.githubusercontent.com/DamirIsRegularGuy/rick-and-morty-database/main/"
 
     private val loggingInterceptor = HttpLoggingInterceptor().apply {
         level = HttpLoggingInterceptor.Level.BASIC
