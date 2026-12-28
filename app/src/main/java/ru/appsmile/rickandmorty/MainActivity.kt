@@ -21,6 +21,7 @@ import ru.appsmile.rickandmorty.adapter.RickAndMortyAdapter
 import ru.appsmile.rickandmorty.databinding.ActivityMainBinding
 import ru.appsmile.rickandmorty.ui.detail.DetailActivity
 import ru.appsmile.rickandmorty.ui.favorites.FavoritesActivity
+import ru.appsmile.rickandmorty.ui.seasons.SeasonsActivity
 
 class MainActivity : AppCompatActivity() {
 
@@ -38,6 +39,9 @@ class MainActivity : AppCompatActivity() {
         setupRecyclerView()
         setupSwipeRefresh()
         setupStatusFilter()
+        binding.cardSeasons.setOnClickListener {
+            startActivity(Intent(this, SeasonsActivity::class.java))
+        }
         observeUiState()
     }
 

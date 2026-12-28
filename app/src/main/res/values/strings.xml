@@ -32,4 +32,7 @@
     <string name="season_format">Сезон %1$d</string>
 
     <string name="episode_air_date_format">Эпизод %1$d • Дата выхода: %2$s</string>
+
+    <string name="seasons_title">Сезоны и серии</string>
+    <string name="seasons_subtitle">Выберите серию и посмотрите всех её персонажей</string>
 </resources>

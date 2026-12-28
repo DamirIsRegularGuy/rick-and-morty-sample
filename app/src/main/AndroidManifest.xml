@@ -36,6 +36,16 @@
             android:exported="false"
             android:parentActivityName=".ui.detail.DetailActivity" />
 
+        <activity
+            android:name=".ui.seasons.SeasonsActivity"
+            android:exported="false"
+            android:parentActivityName=".ui.main.MainActivity" />
+
+        <activity
+            android:name=".ui.seasons.EpisodeCharactersActivity"
+            android:exported="false"
+            android:parentActivityName=".ui.seasons.SeasonsActivity" />
+
     </application>
 
 

@@ -8,11 +8,14 @@ import androidx.recyclerview.widget.RecyclerView
 import ru.appsmile.rickandmorty.R
 import ru.appsmile.rickandmorty.databinding.ItemEpisodeBinding
 import ru.appsmile.rickandmorty.databinding.ItemEpisodeHeaderBinding
+import ru.appsmile.rickandmorty.model.EpisodeItem
 
 private const val VIEW_TYPE_HEADER = 0
 private const val VIEW_TYPE_EPISODE = 1
 
-class EpisodesAdapter : ListAdapter<EpisodeListRow, RecyclerView.ViewHolder>(DiffCallback()) {
+class EpisodesAdapter(
+    private val onEpisodeClick: ((EpisodeItem) -> Unit)? = null
+) : ListAdapter<EpisodeListRow, RecyclerView.ViewHolder>(DiffCallback()) {
 
     override fun getItemViewType(position: Int): Int = when (getItem(position)) {
         is EpisodeListRow.SeasonHeader -> VIEW_TYPE_HEADER
@@ -31,7 +34,12 @@ class EpisodesAdapter : ListAdapter<EpisodeListRow, RecyclerView.ViewHolder>(Dif
     override fun onBindViewHolder(holder: RecyclerView.ViewHolder, position: Int) {
         when (val item = getItem(position)) {
             is EpisodeListRow.SeasonHeader -> (holder as HeaderViewHolder).bind(item)
-            is EpisodeListRow.Row -> (holder as EpisodeViewHolder).bind(item)
+            is EpisodeListRow.Row -> {
+                (holder as EpisodeViewHolder).bind(item)
+                onEpisodeClick?.let { onClick ->
+                    holder.itemView.setOnClickListener { onClick(item.episode) }
+                }
+            }
         }
     }
 

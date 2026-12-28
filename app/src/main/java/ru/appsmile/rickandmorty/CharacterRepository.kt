@@ -11,15 +11,16 @@ class CharacterRepository(
     private val api: RickAndMortyApiService = RetrofitApi.service
 ) {
 
+    // Кэш общий для всех экранов, чтобы не скачивать JSON заново на каждом.
     companion object {
         private const val PAGE_SIZE = 20
+
+        private val charactersMutex = Mutex()
+        private val episodesMutex = Mutex()
+
+        private var charactersCache: List<ResultItem>? = null
+        private var episodesCache: List<EpisodeItem>? = null
     }
-
-    private val charactersMutex = Mutex()
-    private val episodesMutex = Mutex()
-
-    private var charactersCache: List<ResultItem>? = null
-    private var episodesCache: List<EpisodeItem>? = null
 
     /**
      * Загружает всех персонажей.
@@ -111,6 +112,23 @@ class CharacterRepository(
             ),
             results = pageResults
         )
+    }
+
+    /**
+     * Все эпизоды по порядку сезонов и серий.
+     */
+    suspend fun getSortedEpisodes(): List<EpisodeItem> =
+        getAllEpisodes().sortedBy { it.episodeCode }
+
+    /**
+     * Все персонажи из выбранной серии.
+     */
+    suspend fun getEpisodeCharacters(episode: EpisodeItem): List<ResultItem> {
+        val ids = episode.characters
+            .mapNotNull { it.trimEnd('/').substringAfterLast("/").toIntOrNull() }
+            .toSet()
+
+        return getAllCharacters().filter { it.id in ids }
     }
 
     /**

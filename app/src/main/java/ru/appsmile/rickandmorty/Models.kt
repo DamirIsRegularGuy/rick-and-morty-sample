@@ -94,6 +94,9 @@ data class EpisodeItem(
     @SerializedName("episode")
     val episodeCode: String,
 
+    @SerializedName("characters")
+    val characters: List<String>,
+
     @SerializedName("created")
     val created: String
 ) : Serializable
